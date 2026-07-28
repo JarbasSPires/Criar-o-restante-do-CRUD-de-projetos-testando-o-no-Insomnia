@@ -1,0 +1,102 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-07-28T15:30:00.000Z",
+  "__export_source": "insomnia.manual-export:v4",
+  "resources": [
+    {
+      "_id": "wrk_exoapi",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Exo.WebApi - Projetos",
+      "description": "Colecao para testar o CRUD de Projetos (GET, POST, PUT, DELETE)"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_exoapi",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:5038"
+      },
+      "isPrivate": false,
+      "metaSortKey": 0
+    },
+    {
+      "_id": "req_listar",
+      "_type": "request",
+      "parentId": "wrk_exoapi",
+      "name": "1 - Listar Projetos (GET)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/projetos",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "metaSortKey": -4
+    },
+    {
+      "_id": "req_buscar_id",
+      "_type": "request",
+      "parentId": "wrk_exoapi",
+      "name": "2 - Buscar Projeto por Id (GET)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/projetos/1",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "metaSortKey": -3
+    },
+    {
+      "_id": "req_cadastrar",
+      "_type": "request",
+      "parentId": "wrk_exoapi",
+      "name": "3 - Cadastrar Projeto (POST)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/projetos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeDoProjeto\": \"Projeto D - Senai FIT\",\n  \"area\": \"Saude\",\n  \"status\": true\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "metaSortKey": -2
+    },
+    {
+      "_id": "req_atualizar",
+      "_type": "request",
+      "parentId": "wrk_exoapi",
+      "name": "4 - Atualizar Projeto (PUT)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/projetos/4",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeDoProjeto\": \"Projeto D - Senai Games\",\n  \"area\": \"Entretenimento\",\n  \"status\": false\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "metaSortKey": -1
+    },
+    {
+      "_id": "req_deletar",
+      "_type": "request",
+      "parentId": "wrk_exoapi",
+      "name": "5 - Deletar Projeto (DELETE)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/projetos/4",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "metaSortKey": 0
+    }
+  ]
+}
